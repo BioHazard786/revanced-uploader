@@ -51,13 +51,14 @@ cp .env.example .env
 ### 3a. Run with Docker Compose
 
 ```bash
-mkdir -p data && sudo chown 1000:1000 data   # the container runs as UID 1000
 docker compose pull
 docker compose up -d
 docker compose logs -f
 ```
 
 The image (`ghcr.io/biohazard786/revanced-uploader`, amd64 + arm64) is built by GitHub Actions on every push to `main`. Don't build it on a small VPS: compiling needs a few GB of RAM, and a 1 GB instance runs out of memory. To build locally anyway: `docker build -t ghcr.io/biohazard786/revanced-uploader:latest .`
+
+State and session live in `./data`. The container runs as root so it can write there without a `chown`, with every capability dropped, `no-new-privileges` and a read-only root filesystem. The files are root-owned on the host: use `sudo` to edit or delete them.
 
 ### 3b. Run the binary
 
@@ -108,7 +109,7 @@ Precedence: **flag > environment > `.env` > default**. Empty values count as uns
 
 Also: `--env-file` (default `.env`; a missing default file is fine, a missing explicit one is an error) and `--version`.
 
-**Lost `data/`?** Start once with the tag of the last release in the channel (it is in every caption, e.g. `Tag: 20221113`):
+**Lost the state?** Start once with the tag of the last release in the channel (it is in every caption, e.g. `Tag: 20221113`):
 `./revanced-bot --last-tag 20221113`. The bot then posts only newer releases. The flag is ignored once state exists, so leaving `LAST_TAG` set is harmless.
 
 Secrets have no flags on purpose: command-line arguments are visible to other users through `ps`.

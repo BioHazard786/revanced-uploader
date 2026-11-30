@@ -13,4 +13,8 @@ services:
           cpus: "0.50"
     volumes:
       - ./data:/app/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped

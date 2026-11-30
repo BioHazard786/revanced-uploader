@@ -13,6 +13,6 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 FROM gcr.io/distroless/static
 WORKDIR /app
 COPY --from=build /revanced-bot /usr/local/bin/revanced-bot
-# matches the owner of the existing ./data volume
-USER 1000:1000
+# Runs as root so a bind-mounted ./data that Docker created root-owned is writable
+# without chown; compose drops all capabilities and makes the rootfs read-only.
 ENTRYPOINT ["/usr/local/bin/revanced-bot"]
