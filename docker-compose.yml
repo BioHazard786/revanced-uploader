@@ -1,6 +1,7 @@
 services:
   revanced-bot:
-    build: .
+    # Built by .github/workflows/image.yml. Don't build on a small VPS: compiling needs a few GB of RAM.
+    image: ghcr.io/biohazard786/revanced-uploader:latest
     container_name: revanced-bot
     env_file: .env
     volumes:

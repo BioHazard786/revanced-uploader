@@ -52,9 +52,12 @@ cp .env.example .env
 
 ```bash
 mkdir -p data && sudo chown 1000:1000 data   # the container runs as UID 1000
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 docker compose logs -f
 ```
+
+The image (`ghcr.io/biohazard786/revanced-uploader`, amd64 + arm64) is built by GitHub Actions on every push to `main`. Don't build it on a small VPS: compiling needs a few GB of RAM, and a 1 GB instance runs out of memory. To build locally anyway: `docker build -t ghcr.io/biohazard786/revanced-uploader:latest .`
 
 ### 3b. Run the binary
 
