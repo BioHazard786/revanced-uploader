@@ -56,7 +56,7 @@ func TestPrecedence(t *testing.T) {
 func TestFlagSatisfiesRequired(t *testing.T) {
 	t.Chdir(t.TempDir())
 	cfg, err := Load([]string{"--channel-id", "-1001234567891"}, required[:3])
-	if err != nil || cfg.ChannelID != -1001234567891 {
+	if err != nil || cfg.ChannelID != -1001234567891 || cfg.LastTag != "" {
 		t.Fatalf("cfg=%+v err=%v", cfg, err)
 	}
 }
@@ -94,6 +94,14 @@ func TestEmptyRequired(t *testing.T) {
 	if _, err := Load(nil, []string{"API_ID=1", "API_HASH=", "BOT_TOKEN=t", "CHANNEL_ID=-1001"}); err == nil ||
 		!strings.Contains(err.Error(), "API_HASH") {
 		t.Fatalf("empty API_HASH must fail, got %v", err)
+	}
+}
+
+func TestLastTagFlag(t *testing.T) {
+	t.Chdir(t.TempDir())
+	cfg, err := Load([]string{"--last-tag", "20221113"}, required)
+	if err != nil || cfg.LastTag != "20221113" {
+		t.Fatalf("cfg=%+v err=%v", cfg, err)
 	}
 }
 

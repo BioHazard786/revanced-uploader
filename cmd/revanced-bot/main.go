@@ -48,6 +48,14 @@ func run() int {
 		log.Error("state_load_failed", "err", err)
 		return 1
 	}
+	if cfg.LastTag != "" {
+		seeded, err := st.Seed(cfg.LastTag)
+		if err != nil {
+			log.Error("state_save_failed", "err", err)
+			return 1
+		}
+		log.Info("last_tag_flag", "tag", cfg.LastTag, "applied", seeded, "state_last_tag", st.LastTag())
+	}
 	gh := github.New(cfg.GitHubRepo, cfg.GitHubToken)
 
 	err = telegram.Run(ctx, cfg, log, func(ctx context.Context, tg *telegram.Service) error {

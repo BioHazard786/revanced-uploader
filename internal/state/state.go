@@ -71,6 +71,18 @@ func (s *Store) MarkUploaded(tag, name string) error {
 	return s.save()
 }
 
+// Seed records tag as fully uploaded if the state is empty (no last or pending tag).
+// It reports whether it did.
+func (s *Store) Seed(tag string) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.d.LastTag != "" || s.d.PendingTag != "" {
+		return false, nil
+	}
+	s.d.LastTag = tag
+	return true, s.save()
+}
+
 // Finish marks tag as fully uploaded.
 func (s *Store) Finish(tag string) error {
 	s.mu.Lock()

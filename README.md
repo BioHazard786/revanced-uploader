@@ -101,8 +101,12 @@ Precedence: **flag > environment > `.env` > default**. Empty values count as uns
 | `STATE_FILE` | `--state-file` | ❌ | `data/state.json` | Upload state |
 | `SESSION_FILE` | `--session-file` | ❌ | `data/session.json` | Telegram session |
 | `LOG_LEVEL` | `--log-level` | ❌ | `info` | `debug`, `info`, `warn`, `error` |
+| `LAST_TAG` | `--last-tag` | ❌ | — | Treat this release as already posted, but only when the state is empty (see below) |
 
 Also: `--env-file` (default `.env`; a missing default file is fine, a missing explicit one is an error) and `--version`.
+
+**Lost `data/`?** Start once with the tag of the last release in the channel (it is in every caption, e.g. `Tag: 20221113`):
+`./revanced-bot --last-tag 20221113`. The bot then posts only newer releases. The flag is ignored once state exists, so leaving `LAST_TAG` set is harmless.
 
 Secrets have no flags on purpose: command-line arguments are visible to other users through `ps`.
 

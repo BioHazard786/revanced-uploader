@@ -66,6 +66,26 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
+func TestSeed(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "state.json")
+	s, _ := Open(p)
+	if ok, err := s.Seed("t1"); !ok || err != nil || s.LastTag() != "t1" {
+		t.Fatalf("empty state: ok=%v err=%v tag=%q", ok, err, s.LastTag())
+	}
+	if s2, _ := Open(p); s2.LastTag() != "t1" {
+		t.Fatal("seed not saved")
+	}
+	if ok, _ := s.Seed("t0"); ok || s.LastTag() != "t1" {
+		t.Fatal("seed must not overwrite an existing tag")
+	}
+
+	pending, _ := Open(filepath.Join(t.TempDir(), "state.json"))
+	must(t, pending.MarkUploaded("t2", "a.apk"))
+	if ok, _ := pending.Seed("t1"); ok || len(pending.Uploaded("t2")) != 1 {
+		t.Fatal("seed must not wipe a release in progress")
+	}
+}
+
 func must(t *testing.T, err error) {
 	t.Helper()
 	if err != nil {

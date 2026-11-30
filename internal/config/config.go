@@ -27,6 +27,7 @@ type Config struct {
 	StateFile   string     `env:"STATE_FILE" envDefault:"data/state.json"`
 	SessionFile string     `env:"SESSION_FILE" envDefault:"data/session.json"`
 	LogLevel    slog.Level `env:"LOG_LEVEL" envDefault:"info"`
+	LastTag     string     `env:"LAST_TAG"` // seeds an empty state, e.g. after data/ was lost
 }
 
 // ErrVersion is returned by Load when --version was given.
@@ -41,6 +42,7 @@ var flagEnv = map[string]string{
 	"state-file":    "STATE_FILE",
 	"session-file":  "SESSION_FILE",
 	"log-level":     "LOG_LEVEL",
+	"last-tag":      "LAST_TAG",
 }
 
 // Load builds the Config. Precedence: flag > environ > .env file > default.
