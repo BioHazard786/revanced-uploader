@@ -2,9 +2,8 @@
 .gitignore
 .env
 data/
-.venv/
-__pycache__/
-*.session
-*.session-journal
 README.md
+/revanced-bot
+# left over from the Python version
+.venv/
 uv.lock

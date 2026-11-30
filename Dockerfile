@@ -1,24 +1,15 @@
-FROM python:3.13-alpine
+FROM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd/ cmd/
+COPY internal/ internal/
+ARG VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /revanced-bot ./cmd/revanced-bot
 
+FROM gcr.io/distroless/static
 WORKDIR /app
-
-# tgcrypto and uvloop need a C compiler on Alpine
-RUN apk add --no-cache --virtual .build-deps \
-        gcc \
-        musl-dev
-
-# Copy project files and install
-COPY pyproject.toml .
-COPY src/ src/
-
-RUN pip install --no-cache-dir . \
-    && apk del .build-deps
-
-# Non-root user
-RUN adduser -D -u 1000 bot \
-    && mkdir -p /app/data \
-    && chown -R bot:bot /app/data
-
-USER bot
-
-CMD ["python", "-m", "revanced_bot"]
+COPY --from=build /revanced-bot /usr/local/bin/revanced-bot
+# matches the owner of the existing ./data volume
+USER 1000:1000
+ENTRYPOINT ["/usr/local/bin/revanced-bot"]

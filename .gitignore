@@ -1,21 +1,13 @@
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-dist/
-build/
-.venv/
-
-# Telegram session
-*.session
-*.session-journal
+# Build output
+/revanced-bot
 
 # Secrets
 .env
 
-# Runtime data
+# Runtime data (state, Telegram session)
 data/
-downloads/
 
-# uv
+# Left over from the Python version
+.venv/
+__pycache__/
 uv.lock
