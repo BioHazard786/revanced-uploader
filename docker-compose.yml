@@ -4,6 +4,13 @@ services:
     image: ghcr.io/biohazard786/revanced-uploader:latest
     container_name: revanced-bot
     env_file: .env
+    environment:
+      GOMEMLIMIT: 100MiB # GC works harder near this, below the hard limit
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.50"
     volumes:
       - ./data:/app/data
     restart: unless-stopped
